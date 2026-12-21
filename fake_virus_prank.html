@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>Security Alert</title>
+<style>
+:root{color-scheme:dark;--red:#ff3434;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#351010 0,#120909 42%,#070707 100%);color:#f5f5f5;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
+.panel{width:min(100%,520px);border:1px solid #713030;background:rgba(15,10,10,.96);border-radius:18px;box-shadow:0 20px 80px #000b,0 0 35px #ff242422;overflow:hidden}
+.top{background:#290d0d;border-bottom:1px solid #632323;padding:16px 20px;display:flex;align-items:center;gap:12px}
+.shield{width:42px;height:42px;border-radius:12px;background:#4a1111;display:grid;place-items:center;font-size:24px}
+.brand{font-weight:800;letter-spacing:.08em}
+.status{margin-left:auto;color:#ff7777;font-size:11px;font-weight:800;letter-spacing:.12em}
+main{padding:26px 22px 24px}
+.warning{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.warning .symbol{font-size:42px;line-height:1}
+h1{font-size:clamp(25px,6vw,34px);line-height:1.12;margin:0 0 7px}
+.sub{color:#c9baba;margin:0 0 22px}
+.meter-label{display:flex;justify-content:space-between;color:#e7caca;font-size:13px;margin-bottom:8px}
+.track{height:12px;background:#351919;border-radius:20px;overflow:hidden;border:1px solid #632626}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#b91515,#ff5555);box-shadow:0 0 15px #ff3434;transition:width .35s}
+.log{margin:20px 0;padding:14px;background:#080808;border:1px solid #382020;border-radius:10px;min-height:126px;color:#ff9b9b;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+button{width:100%;border:0;border-radius:10px;padding:14px 18px;background:#c51d1d;color:white;font-weight:800;font-size:15px;letter-spacing:.04em;cursor:pointer}
+button:disabled{opacity:.7;cursor:default}
+.small{font-size:12px;color:#9d8585;text-align:center;margin:15px 0 0}
+.reveal{display:none;text-align:center;padding:18px 12px 6px}
+.reveal .emoji{font-size:58px}
+.reveal h2{font-size:32px;margin:8px 0;color:#8dffb0}
+.reveal p{color:#d6d6d6}
+.pill{display:inline-block;border:1px solid #28683c;color:#8dffb0;padding:5px 10px;border-radius:99px;font-size:11px;letter-spacing:.1em;font-weight:800}
+footer{border-top:1px solid #321b1b;padding:12px 20px;color:#8e7777;font-size:11px;text-align:center}
+</style>
+</head>
+<body>
+<section class="panel" role="main" aria-live="polite">
+ <div class="top">
+  <div class="shield">🛡️</div>
+  <div><div class="brand">NORTHSTAR SECURITY</div><div style="font-size:11px;color:#c99">THREAT DETECTION CENTER</div></div>
+  <div class="status">● LIVE SCAN</div>
+ </div>
+ <main>
+  <div id="scan">
+   <div class="warning"><div class="symbol">⚠️</div><div><h1>Threats detected!</h1><div style="color:#ff7777;font-weight:700">Your device may be at risk.</div></div></div>
+   <p class="sub">A simulated security scan is checking your device for suspicious activity. Keep this page open.</p>
+   <div class="meter-label"><span id="stage">Initializing scan…</span><strong id="percent">0%</strong></div>
+   <div class="track"><div class="fill" id="fill"></div></div>
+   <div class="log" id="log">[ SYSTEM ] Starting security diagnostics…</div>
+   <button id="start">RUN SECURITY SCAN</button>
+   <p class="small">DEMO EXPERIENCE · This page cannot scan or access your device.</p>
+  </div>
+  <div class="reveal" id="reveal">
+   <div class="emoji">😂</div>
+   <span class="pill">SIMULATION COMPLETE</span>
+   <h2>YOU GOT PRANKED.</h2>
+   <p>No virus. No files accessed. No information collected.</p>
+   <p style="font-size:20px;font-weight:800;color:#fff">RELAX. TYLER GOT YOU. 👀</p>
+   <button onclick="location.reload()">RUN IT AGAIN</button>
+  </div>
+ </main>
+ <footer>Northstar Security · Fictional interface · No real scan performed</footer>
+</section>
+<script>
+const button=document.getElementById('start'),fill=document.getElementById('fill'),percent=document.getElementById('percent'),stage=document.getElementById('stage'),log=document.getElementById('log');
+const lines=[
+ '[ SYSTEM ] Initializing threat database…',
+ '[ SCAN ] Checking simulated system status…',
+ '[ ALERT ] Suspicious-looking activity detected…',
+ '[ SCAN ] Inspecting imaginary downloads…',
+ '[ WARNING ] 3 questionable memes identified…',
+ '[ SCAN ] Checking browser gremlins…',
+ '[ ALERT ] Excessive scrolling detected…',
+ '[ SYSTEM ] Threat analysis complete.'
+];
+const stages=['Initializing scan…','Checking system…','Analyzing suspicious activity…','Inspecting downloads…','Reviewing browser activity…','Finalizing results…','Preparing report…','Scan complete.'];
+button.addEventListener('click',()=>{
+ button.disabled=true;button.textContent='SCANNING…';
+ let i=0;
+ const tick=()=>{
+  i++;let p=Math.min(i*14,100);fill.style.width=p+'%';percent.textContent=p+'%';stage.textContent=stages[Math.min(i-1,stages.length-1)];
+  log.textContent=lines.slice(0,i).join('\n');
+  if(i<8){setTimeout(tick,850)}else{setTimeout(()=>{document.getElementById('scan').style.display='none';document.getElementById('reveal').style.display='block';},1100)}
+ };
+ setTimeout(tick,450);
+});
+</script>
+</body>
+</html>
